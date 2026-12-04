@@ -538,87 +538,39 @@ scene.add(skyStars);
 // 14. ORIGINAL CHRISTMAS MELODY
 // ==========================================
 
-let audioContext = null;
+// ==========================================
+// 14. CHRISTMAS BACKGROUND MUSIC
+// ==========================================
+
+const christmasMusic = document.getElementById("christmasMusic");
+
 let musicEnabled = false;
-let melodyTimer = null;
-let noteIndex = 0;
-
-const melody = [
-    523.25, 659.25, 783.99, 659.25,
-    587.33, 698.46, 880.00, 698.46,
-    523.25, 587.33, 659.25, 783.99,
-    698.46, 659.25, 587.33, 523.25
-];
-
-function playNote(frequency) {
-
-    if (!audioContext || !musicEnabled) return;
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = 'sine';
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(
-        0.0001,
-        audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.12,
-        audioContext.currentTime + 0.04
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        audioContext.currentTime + 0.7
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.75);
-}
 
 function toggleMusic() {
 
-    if (!audioContext) {
-        audioContext = new (
-            window.AudioContext ||
-            window.webkitAudioContext
-        )();
-    }
+    const button = document.getElementById("musicBtn");
 
-    if (audioContext.state === 'suspended') {
-        audioContext.resume();
-    }
+    if (!musicEnabled) {
 
-    musicEnabled = !musicEnabled;
-
-    const button = document.getElementById('musicBtn');
-
-    if (musicEnabled) {
-
-        button.innerHTML = '<span>♫</span> Music ON';
-        button.classList.add('active');
-
-        playNote(melody[noteIndex]);
-
-        melodyTimer = setInterval(() => {
-
-            noteIndex = (noteIndex + 1) % melody.length;
-            playNote(melody[noteIndex]);
-
-        }, 500);
+        christmasMusic.play()
+            .then(() => {
+                musicEnabled = true;
+                button.innerHTML = '<span>♫</span> Music ON';
+                button.classList.add("active");
+            })
+            .catch(error => {
+                console.error("Music error:", error);
+                alert("Musik gagal diputar. Periksa file MP3 kamu.");
+            });
 
     } else {
 
-        button.innerHTML = '<span>♫</span> Music OFF';
-        button.classList.remove('active');
+        christmasMusic.pause();
 
-        clearInterval(melodyTimer);
+        musicEnabled = false;
+
+        button.innerHTML = '<span>♫</span> Music OFF';
+        button.classList.remove("active");
     }
 }
 
