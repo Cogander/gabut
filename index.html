@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050816">
+
+    <title>Christmas Tree 3D</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <header>
+        <div class="logo">✦ CHRISTMAS EXPERIENCE</div>
+        <div class="year">CHRISTMAS 2026</div>
+    </header>
+
+    <main>
+        <section class="hero">
+
+            <div class="tag">
+                ✨ SPECIAL CHRISTMAS EDITION
+            </div>
+
+            <h1>
+                MERRY <span>CHRISTMAS</span>
+            </h1>
+
+            <p class="subtitle">
+                A magical Christmas experience in 3D
+            </p>
+
+            <div class="scene-container">
+                <div id="loader">
+                    <div class="spinner"></div>
+                    <p>Preparing Christmas Magic...</p>
+                </div>
+
+                <div id="scene"></div>
+
+                <div class="scene-label">
+                    <span class="live-dot"></span>
+                    INTERACTIVE 3D TREE
+                </div>
+            </div>
+
+            <div class="controls">
+
+                <button id="rotateBtn" class="control-btn active">
+                    <span>⟳</span> Auto Rotate
+                </button>
+
+                <button id="musicBtn" class="control-btn">
+                    <span>♫</span> Music OFF
+                </button>
+
+                <button id="snowBtn" class="control-btn active">
+                    <span>❄</span> Snow ON
+                </button>
+
+                <button id="resetBtn" class="control-btn">
+                    <span>↺</span> Reset View
+                </button>
+
+            </div>
+
+            <p class="instruction">
+                Drag to rotate · Scroll to zoom · Explore the tree
+            </p>
+
+        </section>
+
+        <section class="message">
+            <div class="divider"></div>
+
+            <h2>May Your Christmas Be Magical</h2>
+
+            <p>
+                May this Christmas bring peace, joy, hope,
+                and endless blessings into your life.
+            </p>
+
+            <div class="christmas-symbols">
+                ✨ ❄️ 🎄 ❄️ ✨
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MADE WITH ♥ FOR CHRISTMAS 2026</p>
+        <span>CHRISTMAS TREE 3D EXPERIENCE</span>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
